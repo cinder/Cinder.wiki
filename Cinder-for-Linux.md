@@ -1,16 +1,7 @@
 # Cinder for Linux
 
-### What Works
-* OpenGL
-  * Core Profile for Desktop
-  * OpenGL ES 2
-  * OpenGL ES 3
-  * OpenGL ES 3.1
-  * OpenGL ES 3.2
-* Audio Playback via PulseAudio
-  * OGG Playback
-  * MP3 Playback via libmpg123
-  * WAV/PCM Playback via libsndfile
-* Image File Loading
-* Mouse Input
-* Keyboard Input
+### Platform Guides
+[Ubuntu 15.04 on x86_64](Cinder for Linux | Ubuntu 15.04 on x86_64)  
+[Ubuntu 15.04 on Odroid XU4](Cinder for Linux | Ubuntu 15.04 on Odroid XU4)  
+[Ubuntu 14.04 on NVIDIA TK1](Cinder for Linux | Ubuntu 14.04 on NVIDIA TK1)  
+[Raspbian Jesse on Raspberry Pi 2](Cinder for Linux | Raspbian Jesse on Raspberry Pi 2)  
