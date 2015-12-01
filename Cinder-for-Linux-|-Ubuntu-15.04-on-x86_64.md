@@ -1,0 +1,64 @@
+# Requirements
+
+### CMake
+Cinder for Linux requires CMake 3.1 or later. You can use the binary package or do a build from the source. Make sure ```cmake``` is in ```$PATH``` and accessible from the command line.
+
+You can find the [downloads for CMake here](http://www.cmake.org/download).
+
+If you need to build CMake, see [Building CMake](Building CMake).
+
+### Compiler
+
+You can use either Clang or GCC to build Cinder as well as Cinder based applications. Clang compiles faster and uses less memory than GCC. 
+
+#### Clang 3.6.2 and later
+You can download the binaries for [Clang from here](http://llvm.org/releases/download.html). For ``x86_64``, download **Clang for x86_64 Ubuntu 14.04**.
+
+#### GCC 4.9
+_NOTE: Cinder has not been tested using GCC 5.x_
+
+### Library Dependencies
+```
+sudo apt-get install libxcursor-dev \
+libxrandr-dev \
+libxinerama-dev \
+libxi-dev \
+libgl1-mesa-dev \
+zlib1g-dev \
+libfontconfig1-dev \
+libmpg123-dev \
+libsndfile1 \
+libsndfile1-dev \
+libpulse-dev \
+libasound2-dev \
+libcurl4-gnutls-dev
+```
+
+# Building Cinder
+
+### Pre-build checklist: 
+* Boost submodule for Cinder is installed.
+* Library dependencies are installed.
+* CMake 3.1 (or later) is installed and ``cmake`` is accessible from the command line.
+
+### Building
+Starting in the Cinder directory:
+```
+cd linux
+./build
+```
+
+# Building and Running BasicApp
+
+### Building
+Starting in the Cinder directory:
+```
+cd samples/BasicApp/linux
+./build
+```
+
+### Running
+Starting from ``samples/BasicApp/linux``:
+```
+./Debug/ogl/BasicApp
+```
