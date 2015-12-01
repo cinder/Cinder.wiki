@@ -1,0 +1,74 @@
+# Requirements
+
+### CMake
+Cinder for Linux requires CMake 3.1 or later. You can use the binary package or do a build from the source. Make sure ```cmake``` is in ```$PATH``` and accessible from the command line.
+
+You can find the [downloads for CMake here](http://www.cmake.org/download).
+
+If you need to build CMake, see [Building CMake](Building CMake).
+
+### Compiler
+
+You can use either Clang or GCC to build Cinder as well as Cinder based applications. Clang compiles faster and uses less memory than GCC. 
+
+#### Clang 3.6.2 and later
+You can download the binaries for [Clang from here](http://llvm.org/releases/download.html). For the NVIDIA Jetson TK1, download **Clang for armv7a Linux**.
+
+#### GCC 4.9
+_NOTE: Cinder has not been tested using GCC 5.x_
+
+### Library Dependencies
+```
+sudo apt-get install libxcursor-dev \
+libxrandr-dev \
+libxinerama-dev \
+libxi-dev \
+libgl1-mesa-dev \
+libgles2-mesa-dev \
+zlib1g-dev \
+libfontconfig1-dev \
+libsndfile1 \
+libsndfile1-dev \
+libpulse-dev \
+libasound2-dev \
+libcurl4-gnutls-dev
+```
+
+**libmpg123-dev** - L4T (Linux for Tegra) does not have the package ```libmpg123-dev```. The contents of the package has to be built and installed locally. You can [download mpg123 from here](http://www.mpg123.de/download.shtml). To build, using 1.22.4 as an example:
+```
+tar xvf mpg123-1.22.4.tar.bz2
+cd mpg123-1.22.4
+./configure --prefix=/opt/local
+make
+sudo make install
+```
+The example above uses ``/opt/local`` because the ``find_package`` scripts for CMakes are set to look there for custom libraries.
+
+# Building Cinder
+
+### Pre-build checklist: 
+* Boost submodule for Cinder is installed.
+* Library dependencies are installed.
+* CMake 3.1 (or later) is installed and ``cmake`` is accessible from the command line.
+
+### Building
+Starting in the Cinder directory:
+```
+cd linux
+./build
+```
+
+# Building and Running BasicApp
+
+### Building
+Starting in the Cinder directory:
+```
+cd samples/BasicApp/linux
+./build
+```
+
+### Running
+Starting from ``samples/BasicApp/linux``:
+```
+./Debug/ogl/BasicApp
+```
