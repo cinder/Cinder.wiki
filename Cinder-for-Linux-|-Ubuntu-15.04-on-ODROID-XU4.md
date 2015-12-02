@@ -12,7 +12,7 @@ If you need to build CMake, see [Building CMake](Building CMake).
 You can use either Clang or GCC to build Cinder as well as Cinder based applications. Clang compiles faster and uses less memory than GCC. 
 
 #### Clang 3.6.2 and later
-You can download the binaries for [Clang from here](http://llvm.org/releases/download.html). For the Odroid XU4, download **Clang for armv7a Linux**.
+You can download the binaries for [Clang from here](http://llvm.org/releases/download.html). For the ODROID XU4, download **Clang for armv7a Linux**.
 
 #### GCC 4.9
 _NOTE: Cinder has not been tested using GCC 5.x_
