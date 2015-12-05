@@ -3,7 +3,11 @@
 ### CMake
 Cinder for Linux requires CMake 3.1 or later. You can use the binary package or do a build from the source. Make sure ```cmake``` is in ```$PATH``` and accessible from the command line.
 
-You can find the [downloads for CMake here](http://www.cmake.org/download).
+For **Ubuntu 15.10** or later, just install ``cmake`` from the Ubuntu repository:
+```
+sudo apt-get install cmake
+```
+For **Ubuntu 15.04**, you can find the [downloads for CMake here](http://www.cmake.org/download).
 
 If you need to build CMake, see [Building CMake](Building CMake).
 
@@ -12,10 +16,15 @@ If you need to build CMake, see [Building CMake](Building CMake).
 You can use either Clang or GCC to build Cinder as well as Cinder based applications. Clang compiles faster and uses less memory than GCC. 
 
 #### Clang 3.6.2 and later
-You can download the binaries for [Clang from here](http://llvm.org/releases/download.html). For ``x86_64``, download **Clang for x86_64 Ubuntu 14.04**.
+For **Ubuntu 15.10** or later, just install ``cmake`` from the Ubunut repository:
+```
+sudo apt-get install cmake
+```
 
-#### GCC 4.9
-_NOTE: Cinder has not been tested using GCC 5.x_
+For **Ubuntu 15.04** can download the binaries for [Clang from here](http://llvm.org/releases/download.html). For ``x86_64``, download **Clang for x86_64 Ubuntu 14.04**. Any version from 3.6.2 on should work.
+
+#### GCC 4.9 or GCC 5.X
+**Ubuntu 15.04** ships with GCC 4.9 while **Ubuntu 15.10** ships with GCC 5.2. For GCC 5.X, Cinder must use the older C++ ABI, which can be forced with this flag: ``-D_GLIBCXX_USE_CXX11_ABI=0``.
 
 ### Library Dependencies
 ```
