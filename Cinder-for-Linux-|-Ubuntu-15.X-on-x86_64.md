@@ -24,7 +24,7 @@ sudo apt-get install cmake
 For **Ubuntu 15.04** can download the binaries for [Clang from here](http://llvm.org/releases/download.html). For ``x86_64``, download **Clang for x86_64 Ubuntu 14.04**. Any version from 3.6.2 on should work.
 
 #### GCC 4.9 or GCC 5.X
-**Ubuntu 15.04** ships with GCC 4.9 while **Ubuntu 15.10** ships with GCC 5.2. For GCC 5.X, Cinder must use the older C++ ABI, which can be forced with this flag: ``-D_GLIBCXX_USE_CXX11_ABI=0``.
+**Ubuntu 15.04** ships with GCC 4.9 while **Ubuntu 15.10** ships with GCC 5.2.
 
 ### Library Dependencies
 ```
