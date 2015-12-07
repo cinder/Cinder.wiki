@@ -31,7 +31,13 @@ libsndfile1 \
 libsndfile1-dev \
 libpulse-dev \
 libasound2-dev \
-libcurl4-gnutls-dev
+libcurl4-gnutls-dev \
+libgstreamer1.0-dev \
+libgstreamer-plugins-bad1.0-dev \
+gstreamer1.0-libav \
+gstreamer1.0-alsa \
+gstreamer1.0-pulseaudio \
+libgstreamer-plugins-base1.0-dev
 ```
 
 # Building Cinder
