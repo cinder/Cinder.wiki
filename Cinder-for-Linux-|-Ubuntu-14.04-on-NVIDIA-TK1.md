@@ -31,7 +31,13 @@ libsndfile1 \
 libsndfile1-dev \
 libpulse-dev \
 libasound2-dev \
-libcurl4-gnutls-dev
+libcurl4-gnutls-dev \
+libgstreamer1.0-dev \
+libgstreamer-plugins-bad1.0-dev \
+gstreamer1.0-libav \
+gstreamer1.0-alsa \
+gstreamer1.0-pulseaudio \
+libgstreamer-plugins-base1.0-dev
 ```
 
 **libmpg123-dev** - L4T (Linux for Tegra) does not have the package ```libmpg123-dev```. The contents of the package has to be built and installed locally. You can [download mpg123 from here](http://www.mpg123.de/download.shtml). To build, using 1.22.4 as an example:
