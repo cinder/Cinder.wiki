@@ -4,20 +4,31 @@
 Cinder has not been tested on the original Raspberry Pi. Proceed at your own risk. :)
 
 ### CMake
-Cinder for Linux requires CMake 3.1 or later. You can use the binary package or do a build from the source. Make sure ```cmake``` is in ```$PATH``` and accessible from the command line.
+Cinder for Linux on the Raspberry Pi 2 requires CMake 3.0 or later. You can use the binary package or do a build from the source. Make sure ```cmake``` is in ```$PATH``` and accessible from the command line.
 
-You can find the [downloads for CMake here](http://www.cmake.org/download).
+If you want to use the version of Cmake that ships with Raspbian Jesse:
+```
+sudo apt-get install cmake
+```
+
+If you want to use a later version, you can find the [downloads for CMake here](http://www.cmake.org/download).
 
 If you need to build CMake, see [Building CMake](Building CMake).
 
 ### Compiler
-
 You can use either Clang or GCC to build Cinder as well as Cinder based applications. Clang compiles faster and uses less memory than GCC. 
 
-#### Clang 3.6.2 and later
-You can download the binaries for [Clang from here](http://llvm.org/releases/download.html). For the Raspberry Pi 2, download **Clang for armv7a Linux**.
+#### Clang 3.5.0 and later
+On the Raspberry Pi 2, Cinder can use the version of Clang (v3.5.0) that ships with Raspbian Jesse. Install it using ``apt-get``:
+```
+apt-get install clang
+```
+
+You can also download the binaries for [Clang from here](http://llvm.org/releases/download.html). For the Raspberry Pi 2, download **Clang for armv7a Linux**.
 
 #### GCC 4.9
+If you want to use GCC, the memory split will need to be adjusted. The default settings for the memory split causes a crash or a hang when building Cinder. Please see the Raspberry Pi 2 documentation for instructions.
+
 _NOTE: Cinder has not been tested using GCC 5.x_
 
 ### Library Dependencies
@@ -46,7 +57,7 @@ gstreamer1.0-plugins-bad
 ### Pre-build checklist: 
 * Boost submodule for Cinder is installed.
 * Library dependencies are installed.
-* CMake 3.1 (or later) is installed and ``cmake`` is accessible from the command line.
+* CMake 3.0 (or later) is installed and ``cmake`` is accessible from the command line.
 
 ### Building
 Starting in the Cinder directory:
@@ -67,5 +78,5 @@ cd samples/BasicApp/linux
 ### Running
 Starting from ``samples/BasicApp/linux``:
 ```
-./Debug/es2/BasicApp
+./Debug/es2-rpi2/BasicApp
 ```
