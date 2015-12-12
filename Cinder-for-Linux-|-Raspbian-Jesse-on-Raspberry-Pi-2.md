@@ -52,7 +52,7 @@ gstreamer1.0-plugins-bad
 Starting in the Cinder directory:
 ```
 cd linux
-./build -es2
+./cibuild -rpi2
 ```
 
 # Building and Running BasicApp
@@ -61,7 +61,7 @@ cd linux
 Starting in the Cinder directory:
 ```
 cd samples/BasicApp/linux
-./build -es2
+./cibuild -rpi2
 ```
 
 ### Running
