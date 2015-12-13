@@ -1,13 +1,14 @@
 # Requirements
 
 ### CMake
-Cinder for Linux requires CMake 3.1 or later. You can use the binary package or do a build from the source. Make sure ```cmake``` is in ```$PATH``` and accessible from the command line.
+Cinder for Linuxrequires CMake 3.0 or later. You can use the binary package or do a build from the source. Make sure ```cmake``` is in ```$PATH``` and accessible from the command line.
 
-For **Ubuntu 15.10** or later, just install ``cmake`` from the Ubuntu repository:
+If you want to use the version of CMake that ships with Ubuntu 15.X:
 ```
 sudo apt-get install cmake
 ```
-For **Ubuntu 15.04**, you can find the [downloads for CMake here](http://www.cmake.org/download).
+
+If you want to use a later version, you can find the [downloads for CMake here](http://www.cmake.org/download).
 
 If you need to build CMake, see [Building CMake](Building CMake).
 
@@ -15,16 +16,16 @@ If you need to build CMake, see [Building CMake](Building CMake).
 
 You can use either Clang or GCC to build Cinder as well as Cinder based applications. Clang compiles faster and uses less memory than GCC. 
 
-#### Clang 3.6.2 and later
-For **Ubuntu 15.10** or later, just install ``cmake`` from the Ubunut repository:
+#### Clang 3.6.0 and later
+On Ubuntu 15.X - x86_64, Cinder can use the version of Clang (v3.6.X) that ships with Ubuntu. Install it using ``apt-get``:
 ```
-sudo apt-get install cmake
+apt-get install clang
 ```
 
-For **Ubuntu 15.04** can download the binaries for [Clang from here](http://llvm.org/releases/download.html). For ``x86_64``, download **Clang for x86_64 Ubuntu 14.04**. Any version from 3.6.2 on should work.
+You can also download the binaries for [Clang from here](http://llvm.org/releases/download.html). For ``x86_64``, download **Clang for x86_64 Ubuntu 14.04**. Any version from 3.6.0 on should work.
 
 #### GCC 4.9 or GCC 5.X
-**Ubuntu 15.04** ships with GCC 4.9 while **Ubuntu 15.10** ships with GCC 5.2.
+**Ubuntu 15.04** ships with GCC 4.9 while **Ubuntu 15.10** ships with GCC 5.2. Both are supported by Cinder.
 
 ### Library Dependencies
 ```
@@ -33,6 +34,7 @@ libxrandr-dev \
 libxinerama-dev \
 libxi-dev \
 libgl1-mesa-dev \
+libglu1-mesa-dev \
 zlib1g-dev \
 libfontconfig1-dev \
 libmpg123-dev \
@@ -55,13 +57,13 @@ gstreamer1.0-plugins-bad
 ### Pre-build checklist: 
 * Boost submodule for Cinder is installed.
 * Library dependencies are installed.
-* CMake 3.1 (or later) is installed and ``cmake`` is accessible from the command line.
+* CMake 3.0 (or later) is installed and ``cmake`` is accessible from the command line.
 
 ### Building
 Starting in the Cinder directory:
 ```
 cd linux
-./build
+./cibuild
 ```
 
 # Building and Running BasicApp
@@ -70,7 +72,7 @@ cd linux
 Starting in the Cinder directory:
 ```
 cd samples/BasicApp/linux
-./build
+./cibuild
 ```
 
 ### Running
