@@ -6,7 +6,7 @@ Cinder has not been tested on the original Raspberry Pi. Proceed at your own ris
 ### CMake
 Cinder for Linux on the Raspberry Pi 2 requires CMake 3.0 or later. You can use the binary package or do a build from the source. Make sure ```cmake``` is in ```$PATH``` and accessible from the command line.
 
-If you want to use the version of Cmake that ships with Raspbian Jesse:
+If you want to use the version of CMake that ships with Raspbian Jesse:
 ```
 sudo apt-get install cmake
 ```
@@ -24,12 +24,12 @@ On the Raspberry Pi 2, Cinder can use the version of Clang (v3.5.0) that ships w
 apt-get install clang
 ```
 
-You can also download the binaries for [Clang from here](http://llvm.org/releases/download.html). For the Raspberry Pi 2, download **Clang for armv7a Linux**.
+You can also download the binaries for [Clang from here](http://llvm.org/releases/download.html). For the Raspberry Pi 2, download **Clang for armv7a Linux**. Any version from 3.5.0 on should work.
 
 #### GCC 4.9
 If you want to use GCC, the memory split will need to be adjusted. The default settings for the memory split causes a crash or a hang when building Cinder. Please see the Raspberry Pi 2 documentation for instructions.
 
-_NOTE: Cinder has not been tested using GCC 5.x_
+_NOTE: Cinder has not been tested using GCC 5.x on Raspberry Pi 2._
 
 ### Library Dependencies
 ```
@@ -79,4 +79,15 @@ cd samples/BasicApp/linux
 Starting from ``samples/BasicApp/linux``:
 ```
 ./Debug/es2-rpi2/BasicApp
+```
+
+### Exiting
+Hit the ``Esc`` key to exit the BasicApp. Cinder for Linux on the Raspberry Pi 2 currently has the ``Esc`` hardcoded to exit an application. Otherwise it's non-trivial to return to the OS. We're working on a more graceful way to handle this. 
+
+# Troubleshooting
+### Audio
+#### No Output Using 3.5 Jack:
+Try the following, it will force output to the 3.5 jack:
+```
+sudo amixer cset numid=3 1
 ```
