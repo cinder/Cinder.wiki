@@ -1,6 +1,8 @@
 ## Video Card Drivers with Vulkan Support
 * [NVIDIA Beta Driver w/ Vulkan Support](https://developer.nvidia.com/vulkan-driver)
 * [AMD Beta Driver w/ Vulkan Support](http://support.amd.com/en-us/kb-articles/Pages/Radeon-Vulkan-Beta.aspx)
+* [PowerVR Early Access Drivers w/ Vulkan Support](https://imgtec.com/tools/powervr-early-access-program/)
+* [Intel Open Source Graphics Driver w/ Vulkan Support (linux)](https://01.org/linuxgraphics)
 
 ## Cinder and Dependencies
 * Clone or check out the [Cinder Vulkan branch](https://github.com/cinder/Cinder/tree/vulkan)
