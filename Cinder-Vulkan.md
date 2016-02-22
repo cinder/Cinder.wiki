@@ -9,6 +9,15 @@ Clone or check out the [Cinder Vulkan branch](https://github.com/cinder/Cinder/t
 ```
 git clone https://github.com/cinder/Cinder.git -b vulkan --recursive
 ```
-_(Optional)_ Install the [Vulkan SDK](http://lunarg.com/vulkan-sdk/)
+or
+```
+git clone https://github.com/cinder/Cinder.git
+cd Cinder
+git checkout vulkan
+git submodule init
+git submodule update
+```
+
+_(Optional)_ Install the [Vulkan SDK](http://lunarg.com/vulkan-sdk/) if you'd like to look at more Vulkan samples.
 
 
