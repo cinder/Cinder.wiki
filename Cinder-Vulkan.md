@@ -5,10 +5,10 @@
 * [Intel Open Source Graphics Driver w/ Vulkan Support (linux)](https://01.org/linuxgraphics)
 
 ## Cinder and Dependencies
-* Clone or check out the [Cinder Vulkan branch](https://github.com/cinder/Cinder/tree/vulkan). Be sure to clone _"recursively"_ or update submodules. Command Line: 
+Clone or check out the [Cinder Vulkan branch](https://github.com/cinder/Cinder/tree/vulkan). Be sure to clone _"recursively"_ or update submodules. Command Line: 
 ```
 git clone https://github.com/cinder/Cinder.git -b vulkan --recursive
 ```
-* _(Optional)_ Install the [Vulkan SDK](http://lunarg.com/vulkan-sdk/)
+_(Optional)_ Install the [Vulkan SDK](http://lunarg.com/vulkan-sdk/)
 
 
