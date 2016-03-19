@@ -62,24 +62,18 @@ sudo apt-get install \
 * Library dependencies are installed.
 * CMake 3.0 (or later) is installed and ``cmake`` is accessible from the command line.
 
-### Building
-Starting in the Cinder directory:
+### Building Cinder
+
 ```
-cd linux
+git clone --recursive -b cmake https://github.com/cinder/Cinder.git
+cd Cinder/linux
 ./cibuild
 ```
 
 # Building and Running BasicApp
 
-### Building
-Starting in the Cinder directory:
 ```
-cd samples/BasicApp/linux
+cd ../samples/BasicApp/linux
 ./cibuild
-```
-
-### Running
-Starting from ``samples/BasicApp/linux``:
-```
 ./Debug/ogl/BasicApp
 ```
