@@ -20,7 +20,7 @@ You can use either Clang or GCC to build Cinder as well as Cinder based applicat
 #### Clang 3.6.0 and later
 On Ubuntu 15.X - x86_64, Cinder can use the version of Clang (v3.6.X) that ships with Ubuntu. Install it using ``apt-get``:
 ```
-apt-get install clang
+sudo apt-get install clang
 ```
 
 You can also download the binaries for [Clang from here](http://llvm.org/releases/download.html). For ``x86_64``, download **Clang for x86_64 Ubuntu 14.04**. Any version from 3.6.0 on should work.
