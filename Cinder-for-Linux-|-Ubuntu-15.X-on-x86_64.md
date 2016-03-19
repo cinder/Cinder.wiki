@@ -1,7 +1,8 @@
 # Requirements
 
 ### CMake
-Cinder for Linuxrequires CMake 3.0 or later. You can use the binary package or do a build from the source. Make sure ```cmake``` is in ```$PATH``` and accessible from the command line.
+
+Cinder for Linux requires CMake 3.0 or later. You can use the binary package or do a build from the source. Make sure ```cmake``` is in ```$PATH``` and accessible from the command line.
 
 If you want to use the version of CMake that ships with Ubuntu 15.X:
 ```
@@ -28,28 +29,30 @@ You can also download the binaries for [Clang from here](http://llvm.org/release
 **Ubuntu 15.04** ships with GCC 4.9 while **Ubuntu 15.10** ships with GCC 5.2. Both are supported by Cinder.
 
 ### Library Dependencies
+
 ```
-sudo apt-get install libxcursor-dev \
-libxrandr-dev \
-libxinerama-dev \
-libxi-dev \
-libgl1-mesa-dev \
-libglu1-mesa-dev \
-zlib1g-dev \
-libfontconfig1-dev \
-libmpg123-dev \
-libsndfile1 \
-libsndfile1-dev \
-libpulse-dev \
-libasound2-dev \
-libcurl4-gnutls-dev \
-libgstreamer1.0-dev \
-libgstreamer-plugins-bad1.0-dev \
-libgstreamer-plugins-base1.0-dev \
-gstreamer1.0-libav \
-gstreamer1.0-alsa \
-gstreamer1.0-pulseaudio \
-gstreamer1.0-plugins-bad
+sudo apt-get install \
+  libxcursor-dev \
+  libxrandr-dev \
+  libxinerama-dev \
+  libxi-dev \
+  libgl1-mesa-dev \
+  libglu1-mesa-dev \
+  zlib1g-dev \
+  libfontconfig1-dev \
+  libmpg123-dev \
+  libsndfile1 \
+  libsndfile1-dev \
+  libpulse-dev \
+  libasound2-dev \
+  libcurl4-gnutls-dev \
+  libgstreamer1.0-dev \
+  libgstreamer-plugins-bad1.0-dev \
+  libgstreamer-plugins-base1.0-dev \
+  gstreamer1.0-libav \
+  gstreamer1.0-alsa \
+  gstreamer1.0-pulseaudio \
+  gstreamer1.0-plugins-bad
 ```
 
 # Building Cinder
