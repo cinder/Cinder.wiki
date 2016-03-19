@@ -70,7 +70,7 @@ cd Cinder/linux
 ./cibuild
 ```
 
-# Building and Running BasicApp
+### Building and Running BasicApp
 
 ```
 cd ../samples/BasicApp/linux
