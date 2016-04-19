@@ -10,7 +10,7 @@ sudo add-apt-repository ppa:george-edison55/cmake-3.x && \
 sudo apt-add-repository "deb http://llvm.org/apt/trusty/ llvm-toolchain-trusty-3.7 main" && \
   wget -O - http://llvm.org/apt/llvm-snapshot.gpg.key|sudo apt-key add - && \
   sudo apt-get -y update && \
-  apt-get install -y \
+  sudo apt-get install -y \
     clang-3.7 \
     lldb-3.7
 
