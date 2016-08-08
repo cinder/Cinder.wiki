@@ -52,9 +52,8 @@ tar -xvf mpg123-1.22.4.tar.bz2 && \
 ### Building Cinder
 
 ```
-git clone --recursive -b cmake https://github.com/cinder/Cinder.git
-cd Cinder/linux
-./cibuild
+git clone --recursive -b android_linux https://github.com/cinder/Cinder.git
+cd Cinder && mkdir build && cd build && cmake .. && make -j4 
 ```
 
 <br>
@@ -63,7 +62,5 @@ cd Cinder/linux
 ### Test installation
 
 ```
-cd ../samples/BasicApp/linux
-./cibuild
-./Debug/ogl/BasicApp
+cd ../samples/BasicApp/proj/cmake && mkdir build && cd build && cmake .. && make && ./Debug/BasicApp
 ```
