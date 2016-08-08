@@ -55,14 +55,12 @@ sudo apt-get install \
   gstreamer1.0-plugins-bad
 ```
 
-# Building Cinder
-
 ### Pre-build checklist: 
-* Boost submodule for Cinder is installed.
+
 * Library dependencies are installed.
 * CMake 3.0 (or later) is installed and ``cmake`` is accessible from the command line.
 
-### Building Cinder
+### Fetching and Building Cinder
 
 ```
 git clone --recursive -b android_linux https://github.com/cinder/Cinder.git
