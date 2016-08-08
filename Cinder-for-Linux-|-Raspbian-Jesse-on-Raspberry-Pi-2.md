@@ -55,22 +55,20 @@ gstreamer1.0-plugins-bad
 # Building Cinder
 
 ### Pre-build checklist: 
-* Boost submodule for Cinder is installed.
 * Library dependencies are installed.
 * CMake 3.0 (or later) is installed and ``cmake`` is accessible from the command line.
 
-### Building
-Starting in the Cinder directory:
+### Fetching and Building Cinder
 ```
-mkdir build && cd build && cmake .. -DCINDER_TARGET_GL=es2-rpi && make -j3
+git clone --recursive -b android_linux https://github.com/cinder/Cinder.git
+cd Cinder && mkdir build && cd build && cmake .. -DCINDER_TARGET_GL=es2-rpi && make -j3
 ```
 
 # Building and Running BasicApp
 
 ### Building
-Starting in the Cinder directory:
 ```
-cd samples/BasicApp/proj/cmake && mkdir build && cd build && cmake .. -DCINDER_TARGET_GL=es2-rpi && make 
+cd Cinder/samples/BasicApp/proj/cmake && mkdir build && cd build && cmake .. -DCINDER_TARGET_GL=es2-rpi && make 
 
 ```
 
