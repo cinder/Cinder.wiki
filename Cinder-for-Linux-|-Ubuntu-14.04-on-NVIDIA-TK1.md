@@ -1,7 +1,7 @@
 # Requirements
 
 ### CMake
-Cinder for Linux requires CMake 3.1 or later. You can use the binary package or do a build from the source. Make sure ```cmake``` is in ```$PATH``` and accessible from the command line.
+Cinder for Linux requires CMake 3.0 or later. You can use the binary package or do a build from the source. Make sure ```cmake``` is in ```$PATH``` and accessible from the command line.
 
 You can find the [downloads for CMake here](http://www.cmake.org/download).
 
@@ -56,26 +56,23 @@ The example above uses ``/opt/local`` because the ``find_package`` scripts for C
 ### Pre-build checklist: 
 * Boost submodule for Cinder is installed.
 * Library dependencies are installed.
-* CMake 3.1 (or later) is installed and ``cmake`` is accessible from the command line.
+* CMake 3.0 (or later) is installed and ``cmake`` is accessible from the command line.
 
 ### Building
-Starting in the Cinder directory:
 ```
-cd linux
-./build
+git clone --recursive -b android_linux https://github.com/cinder/Cinder.git
+cd Cinder && mkdir build && cd build && cmake .. && make -j4
 ```
 
 # Building and Running BasicApp
 
 ### Building
-Starting in the Cinder directory:
 ```
-cd samples/BasicApp/linux
-./build
+cd Cinder/samples/BasicApp/proj/cmake && mkdir build && cd build && cmake .. && make 
 ```
 
 ### Running
-Starting from ``samples/BasicApp/linux``:
+Starting from ``Cinder/samples/BasicApp/proj/cmake/build``:
 ```
-./Debug/ogl/BasicApp
+./Debug/BasicApp
 ```
