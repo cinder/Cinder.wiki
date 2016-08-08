@@ -54,11 +54,10 @@ The example above uses ``/opt/local`` because the ``find_package`` scripts for C
 # Building Cinder
 
 ### Pre-build checklist: 
-* Boost submodule for Cinder is installed.
 * Library dependencies are installed.
 * CMake 3.0 (or later) is installed and ``cmake`` is accessible from the command line.
 
-### Building
+### Fetching and Building Cinder
 ```
 git clone --recursive -b android_linux https://github.com/cinder/Cinder.git
 cd Cinder && mkdir build && cd build && cmake .. && make -j4
