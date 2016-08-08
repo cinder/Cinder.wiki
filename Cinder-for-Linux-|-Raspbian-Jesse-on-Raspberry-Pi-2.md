@@ -62,8 +62,7 @@ gstreamer1.0-plugins-bad
 ### Building
 Starting in the Cinder directory:
 ```
-cd linux
-./cibuild -rpi2
+mkdir build && cd build && cmake .. -DCINDER_TARGET_GL=es2-rpi && make -j3
 ```
 
 # Building and Running BasicApp
@@ -71,15 +70,17 @@ cd linux
 ### Building
 Starting in the Cinder directory:
 ```
-cd samples/BasicApp/linux
-./cibuild -rpi2
+cd samples/BasicApp/proj/cmake && mkdir build && cd build && cmake .. -DCINDER_TARGET_GL=es2-rpi && make 
+
 ```
 
 ### Running
-Starting from ``samples/BasicApp/linux``:
+Starting from ``samples/BasicApp/proj/cmake/build``:
 ```
-./Debug/es2-rpi2/BasicApp
+./Debug/BasicApp
 ```
+For building in Release mode you just have to add `-DCMAKE_BUILD_TYPE=Release` in the above cmake commands.  
+i.e `cmake .. -DCINDER_TARGET_GL=es2-rpi -DCMAKE_BUILD_TYPE=Release`
 
 ### Exiting
 Hit the ``Esc`` key to exit the BasicApp. Cinder for Linux on the Raspberry Pi 2 currently has the ``Esc`` hardcoded to exit an application. Otherwise it's non-trivial to return to the OS. We're working on a more graceful way to handle this. 
