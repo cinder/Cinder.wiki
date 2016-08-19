@@ -13,11 +13,6 @@ If you want to use a later version, you can find the [downloads for CMake here](
 
 If you need to build CMake, see [Building CMake](Building CMake).
 
-### lsb_release
-
-```
-sudo dnf install redhat_lsb
-```
 ### Enable rpmfusion
 
 ```
@@ -73,14 +68,11 @@ sudo dnf install \
 
 ```
 git clone --recursive -b cmake https://github.com/cinder/Cinder.git
-cd Cinder/linux
-./cibuild
+cd Cinder && mkdir build && cd build && cmake .. && make -j4
 ```
 
 ### Building and Running BasicApp
 
 ```
-cd ../samples/BasicApp/linux
-./cibuild
-./Debug/ogl/BasicApp
+cd Cinder/samples/BasicApp/proj/cmake && mkdir build && cd build && cmake .. && make && ./Debug/BasicApp
 ```
