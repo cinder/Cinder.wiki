@@ -75,3 +75,11 @@ Starting from ``Cinder/samples/BasicApp/proj/cmake/build``:
 ```
 ./Debug/BasicApp
 ```
+
+### Note for TX1 J4T 24.1 (64-Bit)
+If building for TX1, you may get a few undefined references in libGL.so. If that happens, you'll need to change `libGL.so`'s symbolic link...
+```
+cd /usr/lib/aarch64-linux-gnu
+sudo rm libGL.so
+sudo ln -s /usr/lib/aarch64-linux-gnu/tegra/libGL.so libGL.so
+```
