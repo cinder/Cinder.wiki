@@ -6,9 +6,22 @@ This document describes how you can build libcinder and your application using c
 
 # Building libcinder with CMake 
 
+The process for building libcinder from the command line is similar to most other cmake projects you may have used, for example you can do the following from within the main cinder repo path:
+
+```bash
+mkdir build
+cd build
+cmake ..
+make -j4
+```
+
+TODO NEXT: explain where the binary will end up
+
 ### Command-line Defines 
 
 # Building your application with CMake
+
+## Using `ci_make_app()` utility function
 
 # CinderBlocks and CMake
 
