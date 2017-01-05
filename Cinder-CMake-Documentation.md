@@ -100,9 +100,23 @@ Arguments to `ci_make_app()` include:
 
 # CinderBlocks and CMake
 
+### Using CinderBlocks
+
+As mentioned above, you can provide a list of [CinderBlocks](https://libcinder.org/docs/guides/cinder-blocks/index.html) to `ci_make_app()` `BLOCKS` argument, which will then attempt to first find the block by either relative or absolute path, and then within cinder's blocks folder (by its name alone).
+
+### Writing CMake support for a CinderBlock
+
+The basic pattern we use for CinderBlock support is cmake's [packages system](https://cmake.org/cmake/help/v3.0/manual/cmake-packages.7.html#config-file-packages), specific the 'Package Configuration File` variant. For a concrete example, take a look at the OSC block's [OSCConfig.cmake](https://github.com/cinder/Cinder/blob/master/blocks/OSC/proj/cmake/OSCConfig.cmake) file.
+
+First and foremost, `ci_make_app()` finds that file by looking for it at a specific location, within the block's `proj/cmake/` folder, and you must use the block's name as the prefix to `*Config.cmake`. Then, we define that it is a library with the `add_library( OSC ${source_files} )` command, along with any other dependencies on the block.
+
+In the case of a header-only CinderBlock, there won't be a target, but you can still specify the include a library dependencies with `BLOCK_NAME_INCLUDE_DIRS` and `BLOCK_NAME_LIBRARIES`. Also note that, as in the case of the [TUIO block](https://github.com/cinder/Cinder/blob/master/blocks/TUIO/proj/cmake/TUIOConfig.cmake), a block configuration can specify that it depends on another block with CMake's `add_dependencies()`. 
+
 # Using CLion to build libcinder and your application
 
 # Structure of cinder's cmake files
+
+TODO: document the usage of `configure.cmake` by libaries and apps alike.
 
 This section provides an overview of how we've structures the cmake build support within the cinder repo.
 
