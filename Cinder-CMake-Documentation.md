@@ -126,6 +126,8 @@ There are a couple CMakeCache.txt options that will allow you to conveniently bu
 
 # Structure of Cinder's CMake Files
 
+This section provides an overview of how we've structures the cmake build support within the cinder repo.
+
 Cinder's CMake scripts live in the common folder [proj/cmake](https://github.com/cinder/Cinder/tree/master/proj/cmake). The root `CMakeLists.txt` file is largely there so that it is easy to find, and so that our build configuration plays nicely with CMake-based IDE like CLion.
 
 ### configure.cmake
@@ -142,9 +144,23 @@ One of the first things that we do is to `include()` the common [`configure.cmak
 
 In short, `configure.cmake` is meant to provide a a place where common variables can be declared based on the same commands for any cinder-based project, including cinder itself.
 
+### Configuring libcinder
 
+The next thing we do is configure the platform independent aspects of the `cinder` target. These steps live in [libcinder_configure.cmake](https://github.com/cinder/Cinder/blob/master/proj/cmake/libcinder_configure.cmake) and [libcinder_source_files.cmake](https://github.com/cinder/Cinder/blob/master/proj/cmake/libcinder_source_files.cmake). The platform-specific configuration is broken out into separate sources (ex. [platform_linux.cmake](https://github.com/cinder/Cinder/blob/master/proj/cmake/platform_linux.cmake) to ease extending the build system to new platforms. This way you can see source files that only pertain to a specific platform by viewing its specific `platform_*.cmake` file.
 
-This section provides an overview of how we've structures the cmake build support within the cinder repo.
+Finally, we create the actual `cinder` target within [libcinder_target.cmake](https://github.com/cinder/Cinder/blob/master/proj/cmake/libcinder_target.cmake), which among other things contains the commands to `add_libary( cinder ... )`. Also importantly, this file is responsible for exporting dependency information and creating a `cinderConfig.cmake` file that will later be used with `find_package()` by libraries and applications that depend on Cinder.
+
+### CMake Best Practices
+
+Below are some guidelines for how we've been working on the CMake build setup within Cinder, which are useful to read over if you plan on making contributions and want to streamline your pull requests.
+
+#### Assign compiler configurations to targets
+
+We try to 'leak' as little compiler configuration as possible. This means using things methods like, for example, `target_include_directories( target ... )` instead of the older `include_directories( ... )` and then relying on CMake's package system to apply the settings based on dependencies. This pertains to both developing on CMake for libcinder and CinderBlocks.
+
+#### Keep the code style consistent
+
+As with all community projects, it makes things easier to keep a consistent style. CMake might be a funky language, but we've more or less developed our own readable way to write in it, which is based on the spacing described in Cinder's [styleguide](https://github.com/cinder/Cinder/blob/master/CONTRIBUTING.md#style-guide) as much as possible.
 
 # Platform Specific Notes
 
