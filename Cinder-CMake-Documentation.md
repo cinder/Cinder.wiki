@@ -124,10 +124,30 @@ Note that by default, CLion will output build files into a folder called `cmake-
 
 There are a couple CMakeCache.txt options that will allow you to conveniently build and run a sample that ships with Cinder alongside building the main library. First, you can set the option `CINDER_BUILD_SAMPLE` to any of the sample names (ex. `CINDER_BUILD_SAMPLE=_opengl/Cube`), and then you will be able to run that sample by selecting it in the the `Select/Run Configuration` drop-down in the top right. Alternatively, you could set `CINDER_BUILD_ALL_SAMPLES=On`, which will load the configurations for all Cinder samples, and you can then run any one of them from within the IDE.
 
-# Structure of cinder's cmake files
+# Structure of Cinder's CMake Files
 
-TODO: document the usage of `configure.cmake` by libaries and apps alike.
+Cinder's CMake scripts live in the common folder [proj/cmake](https://github.com/cinder/Cinder/tree/master/proj/cmake). The root `CMakeLists.txt` file is largely there so that it is easy to find, and so that our build configuration plays nicely with CMake-based IDE like CLion.
+
+### configure.cmake
+
+One of the first things that we do is to `include()` the common [`configure.cmake`](https://github.com/cinder/Cinder/blob/master/proj/cmake/configure.cmake) file, which is shared by cinder, libraries that depend on cinder, and applications. It defines some global variables such as:
+
+* `CINDER_TARGET`, if it hasn't been defined by the user. See above section on Command-line Options for details.
+* A platform-specific variable: one of `CINDER_LINUX`, `CINDER_MAC`, `CINDER_MSW`, `CINDER_COCOA_TOUCH` or `CINDER_ANDROID`.
+* `CINDER_TARGET_GL`, if it hasn't been defined by the user. See above section on Command-line Options for details.
+* Defines some useful OpenGL variables such as `CINDER_GL_CORE`, CINDER_GL_ES, etc. (see configure.cmake for full list). 
+* Sets the `CMAKE_BUILD_TYPE` to `Debug` if the user hasn't specified one.
+* Provides some shared cache options like `CINDER_VERBOSE`.
+* Sets a couple variables, `CINDER_TARGET_SUBFOLDER` and `CINDER_LIB_DIRECTORY`, which define where the output binaries will be deposited for each target.
+
+In short, `configure.cmake` is meant to provide a a place where common variables can be declared based on the same commands for any cinder-based project, including cinder itself.
+
+
 
 This section provides an overview of how we've structures the cmake build support within the cinder repo.
 
 # Platform Specific Notes
+
+### Microsoft Windows
+
+As of this writing, we do not support building from CMake-generated Makefiles on Windows, simply because the GCC toolchain is too difficult to set up there with a compiler that supports the features we need (C++11). The best approach there is to use the provided Visual Studio project files, as [explained here](https://libcinder.org/docs/guides/windows-setup/index.html). You can however generate new Visual Studio project files from CMake, if that suits your needs.
