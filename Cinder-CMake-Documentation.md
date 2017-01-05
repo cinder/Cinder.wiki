@@ -106,7 +106,7 @@ Arguments to `ci_make_app()` include:
 
 `SOURCES`: list of source files. Required.
 
-`INCLUDES`: list of include firectories
+`INCLUDES`: list of include directories
 
 `ASSETS_PATH`: path to your assets folder (see explanation of assets [here](https://libcinder.org/docs/guides/resources/index.html). This will automatically get found if you're starting with a standard application template created by TinderBox. Note that by default, this gets symlinked next to your built application, however specifying `-DCINDER_COPY_ASSETS=On` at the command line will cause the assets to be copied over instead.
 
@@ -114,7 +114,7 @@ Arguments to `ci_make_app()` include:
 
 `BLOCKS`: list of [CinderBlocks](https://libcinder.org/docs/guides/cinder-blocks/index.html) that your application depends on. These can be specified by either a relative or absolute path, or by providing the name of one of the blocks that ships with cinder (e.g. lives in the `$(CINDER_PATH)/blocks` folder).
 
-`LIBRARIES`: list of lib files to be linked via target_lin_libraries.
+`LIBRARIES`: list of lib files to be linked (via `target_linK_libraries()`).
 
 
 ### Printing verbose information when building your application
@@ -138,7 +138,7 @@ In the case of a header-only CinderBlock, there won't be a target, but you can s
 
 # Using CLion to build libcinder and your application
 
-Aside from the command line, you can also use [Jetbrains CLion](https://www.jetbrains.com/clion/) to build and work on both libcinder and your application. `CLion` is a sophisticated C++ IDE with many nice syntax features around context-aware searching and refactoring, so it makes for a nice environment to code on your cinder tasks.
+Aside from the command line, you can also use [JetBrains CLion](https://www.jetbrains.com/clion/) to build and work on both libcinder and your application. `CLion` is a sophisticated C++ IDE with many nice syntax features around context-aware searching and refactoring, so it makes for a nice environment to code on your cinder tasks.
 
 To build libcinder with CLion, open the main cinder path within the IDE, wait for the initial symbol indexing to finish, and select `Run -> Build`. This will by default build the Debug configuration; to change that to Release, you can modify the CMakeCache.txt file (along with any other Cinder cache options) by going to the CMake panel at the bottom and finding the button on the left that says 'Open CMakeCache File', and changing the `CMAKE_BUILD_TYPE` setting to `Release` there.
 
