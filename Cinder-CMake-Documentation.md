@@ -1,6 +1,30 @@
+
 #Overview
 
 This document describes how you can build libcinder and your application using cmake. This is our officially supported way to build system on most Posix platforms, while in general you can use cinder's cmake system on any platform. See the section on platform-specific notes for details.
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+# Table of Contents
+- [Building libcinder with CMake](#building-libcinder-with-cmake)
+    - [Command-line Options](#command-line-options)
+- [Building your application with CMake](#building-your-application-with-cmake)
+    - [Printing verbose information when building your application](#printing-verbose-information-when-building-your-application)
+- [CinderBlocks and CMake](#cinderblocks-and-cmake)
+    - [Using CinderBlocks](#using-cinderblocks)
+    - [Writing CMake support for a CinderBlock](#writing-cmake-support-for-a-cinderblock)
+- [Using CLion to build libcinder and your application](#using-clion-to-build-libcinder-and-your-application)
+    - [Running a Cinder sample directly from Cinder's main project.](#running-a-cinder-sample-directly-from-cinders-main-project)
+- [Structure of Cinder's CMake Files](#structure-of-cinders-cmake-files)
+    - [configure.cmake](#configurecmake)
+    - [Configuring libcinder](#configuring-libcinder)
+    - [CMake Best Practices](#cmake-best-practices)
+      - [Assign compiler configurations to targets](#assign-compiler-configurations-to-targets)
+      - [Keep the code style consistent](#keep-the-code-style-consistent)
+- [Platform Specific Notes](#platform-specific-notes)
+    - [Microsoft Windows](#microsoft-windows)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 # Building libcinder with CMake 
 
