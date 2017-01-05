@@ -114,6 +114,16 @@ In the case of a header-only CinderBlock, there won't be a target, but you can s
 
 # Using CLion to build libcinder and your application
 
+Aside from the command line, you can also use [Jetbrains CLion](https://www.jetbrains.com/clion/) to build and work on both libcinder and your application. `CLion` is a sophisticated C++ IDE with many nice syntax features around context-aware searching and refactoring, so it makes for a nice environment to code on your cinder tasks.
+
+To build libcinder with CLion, open the main cinder path within the IDE, wait for the initial symbol indexing to finish, and select `Run -> Build`. This will by default build the Debug configuration; to change that to Release, you can modify the CMakeCache.txt file (along with any other Cinder cache options) by going to the CMake panel at the bottom and finding the button on the left that says 'Open CMakeCache File', and changing the `CMAKE_BUILD_TYPE` setting to `Release` there.
+
+Note that by default, CLion will output build files into a folder called `cmake-build-debug`. If you want to change this to the usual `build`, which will automatically get ignored by Cinder's, .gitignore file, then you to `Preferences -> Build, Execution, Deployment`, and change the field called 'Generation path:' to 'build'.
+
+### Running a Cinder sample directly from Cinder's main project.
+
+There are a couple CMakeCache.txt options that will allow you to conveniently build and run a sample that ships with Cinder alongside building the main library. First, you can set the option `CINDER_BUILD_SAMPLE` to any of the sample names (ex. `CINDER_BUILD_SAMPLE=_opengl/Cube`), and then you will be able to run that sample by selecting it in the the `Select/Run Configuration` drop-down in the top right. Alternatively, you could set `CINDER_BUILD_ALL_SAMPLES=On`, which will load the configurations for all Cinder samples, and you can then run any one of them from within the IDE.
+
 # Structure of cinder's cmake files
 
 TODO: document the usage of `configure.cmake` by libaries and apps alike.
