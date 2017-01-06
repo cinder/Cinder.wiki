@@ -54,7 +54,7 @@ There are a few project configuration settings you can change by either editing 
 
 `CINDER_TARGET`: Sets the target to compile to. This defaults to one appropriate for the current operating system, but in some cases, for example android, you must set it manually (i.e. `cmake -DCINDER_TARGET=android ..`).
 
-`CINDER_TARGET_GL`: Sets the target OpenGL version. Usually defaults to `ogl` (desktop modern OpenGL), but other valid options are `es2`, `es3, and `es31`. These are useful when you are building for something like the Raspberry Pi.
+`CINDER_TARGET_GL`: Sets the target OpenGL version. Usually defaults to `ogl` (desktop modern OpenGL), but other valid options are `es2`, `es3`, and `es31`. These are useful when you are building for something like the Raspberry Pi.
 
 `CINDER_BUILD_TESTS`: Builds the unit tests (You can then runt he tests from the command line with `make test`).
 
@@ -130,11 +130,11 @@ As mentioned above, you can provide a list of [CinderBlocks](https://libcinder.o
 
 ### Writing CMake support for a CinderBlock
 
-The basic pattern we use for CinderBlock support is cmake's [packages system](https://cmake.org/cmake/help/v3.0/manual/cmake-packages.7.html#config-file-packages), specific the 'Package Configuration File` variant. For a concrete example, take a look at the OSC block's [OSCConfig.cmake](https://github.com/cinder/Cinder/blob/master/blocks/OSC/proj/cmake/OSCConfig.cmake) file.
+The basic pattern we use for CinderBlock support is cmake's [packages system](https://cmake.org/cmake/help/v3.0/manual/cmake-packages.7.html#config-file-packages), specific the `Package Configuration File` variant. For a concrete example, take a look at the OSC block's [OSCConfig.cmake](https://github.com/cinder/Cinder/blob/master/blocks/OSC/proj/cmake/OSCConfig.cmake) file.
 
 First and foremost, `ci_make_app()` finds that file by looking for it at a specific location, within the block's `proj/cmake/` folder, and you must use the block's name as the prefix to `*Config.cmake`. Then, we define that it is a library with the `add_library( OSC ${source_files} )` command, along with any other dependencies on the block.
 
-In the case of a header-only CinderBlock, there won't be a target, but you can still specify the include a library dependencies with `BLOCK_NAME_INCLUDE_DIRS` and `BLOCK_NAME_LIBRARIES`. Also note that, as in the case of the [TUIO block](https://github.com/cinder/Cinder/blob/master/blocks/TUIO/proj/cmake/TUIOConfig.cmake), a block configuration can specify that it depends on another block with CMake's `add_dependencies()`. 
+In the case of a header-only CinderBlock, there won't be a target, but you can still specify the include and library dependencies with `BLOCK_NAME_INCLUDE_DIRS` and `BLOCK_NAME_LIBRARIES`. Also note that, as in the case of the [TUIO block](https://github.com/cinder/Cinder/blob/master/blocks/TUIO/proj/cmake/TUIOConfig.cmake), a block configuration can specify that it depends on another block with CMake's `add_dependencies()`. 
 
 # Using CLion to build libcinder and your application
 
@@ -161,7 +161,7 @@ One of the first things that we do is to `include()` the common [`configure.cmak
 * `CINDER_TARGET`, if it hasn't been defined by the user. See above section on Command-line Options for details.
 * A platform-specific variable: one of `CINDER_LINUX`, `CINDER_MAC`, `CINDER_MSW`, `CINDER_COCOA_TOUCH` or `CINDER_ANDROID`.
 * `CINDER_TARGET_GL`, if it hasn't been defined by the user. See above section on Command-line Options for details.
-* Defines some useful OpenGL variables such as `CINDER_GL_CORE`, CINDER_GL_ES, etc. (see configure.cmake for full list). 
+* Defines some useful OpenGL variables such as `CINDER_GL_CORE`, `CINDER_GL_ES`, etc. (see configure.cmake for full list). 
 * Sets the `CMAKE_BUILD_TYPE` to `Debug` if the user hasn't specified one.
 * Provides some shared cache options like `CINDER_VERBOSE`.
 * Sets a couple variables, `CINDER_TARGET_SUBFOLDER` and `CINDER_LIB_DIRECTORY`, which define where the output binaries will be deposited for each target.
