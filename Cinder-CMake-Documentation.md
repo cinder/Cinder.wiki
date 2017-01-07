@@ -64,7 +64,7 @@ There are a few project configuration settings you can change by either editing 
 
 # Building your application with CMake
 
-The best thing to do when adding cmake to your own project is to look at one of the samples, or start with a template from [TinderBox](https://libcinder.org/docs/guides/tinderbox/index.html). For both, you'll find that the `CMakeLists.txt` file to be at `proj/cmake/CMakeListst.txt`. You can still build it from the base directory of your project if you choose, with something like:
+The best thing to do when adding cmake to your own project is to look at one of the samples, or start with a template from [TinderBox](https://libcinder.org/docs/guides/tinderbox/index.html). For both, you'll find the `CMakeLists.txt` file will be at `proj/cmake/CMakeListst.txt`. You can still build it from the base directory of your project if you choose, with something like:
 
 ```
 cd my_project
