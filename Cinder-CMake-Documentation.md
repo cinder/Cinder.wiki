@@ -18,9 +18,9 @@ This document describes how you can build libcinder and your application using c
 - [Structure of Cinder's CMake Files](#structure-of-cinders-cmake-files)
     - [configure.cmake](#configurecmake)
     - [Configuring libcinder](#configuring-libcinder)
-    - [CMake Best Practices](#cmake-best-practices)
-      - [Assign compiler configurations to targets](#assign-compiler-configurations-to-targets)
-      - [Keep the code style consistent](#keep-the-code-style-consistent)
+- [CMake Best Practices](#cmake-best-practices)
+    - [Assign compiler configurations to targets](#assign-compiler-configurations-to-targets)
+    - [Keep the code style consistent](#keep-the-code-style-consistent)
 - [Platform Specific Notes](#platform-specific-notes)
     - [Microsoft Windows](#microsoft-windows)
 
