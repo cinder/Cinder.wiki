@@ -174,7 +174,7 @@ The next thing we do is configure the platform independent aspects of the `cinde
 
 Finally, we create the actual `cinder` target within [libcinder_target.cmake](https://github.com/cinder/Cinder/blob/master/proj/cmake/libcinder_target.cmake), which among other things contains the commands to `add_libary( cinder ... )`. Also importantly, this file is responsible for exporting dependency information and creating a `cinderConfig.cmake` file that will later be used with `find_package()` by libraries and applications that depend on Cinder.
 
-### CMake Best Practices
+# CMake Best Practices
 
 Below are some guidelines for how we've been working on the CMake build setup within Cinder, which are useful to read over if you plan on making contributions and want to streamline your pull requests.
 
