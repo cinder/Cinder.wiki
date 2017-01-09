@@ -64,7 +64,7 @@ There are a few project configuration settings you can change by either editing 
 
 # Building your application with CMake
 
-The best thing to do when adding cmake to your own project is to look at one of the samples, or start with a template from [TinderBox](https://libcinder.org/docs/guides/tinderbox/index.html). For both, you'll find the `CMakeLists.txt` file will be at `proj/cmake/CMakeListst.txt`. You can still build it from the base directory of your project if you choose, with something like:
+The best thing to do when adding cmake to your own project is to look at one of the samples and use it as a starting point. You'll find the `CMakeLists.txt` file will be at `proj/cmake/CMakeListst.txt`. You can still build it from the base directory of your project if you choose, with something like:
 
 ```
 cd my_project
@@ -108,7 +108,7 @@ Arguments to `ci_make_app()` include:
 
 `INCLUDES`: list of include directories
 
-`ASSETS_PATH`: path to your assets folder (see explanation of assets [here](https://libcinder.org/docs/guides/resources/index.html). This will automatically get found if you're starting with a standard application template created by TinderBox. Note that by default, this gets symlinked next to your built application, however specifying `-DCINDER_COPY_ASSETS=On` at the command line will cause the assets to be copied over instead.
+`ASSETS_PATH`: path to your assets folder (see explanation of assets [here](https://libcinder.org/docs/guides/resources/index.html). This will automatically get found if you're project folder structure follows the standard pattern. Note that by default, this gets symlinked next to your built application, however specifying `-DCINDER_COPY_ASSETS=On` at the command line will cause the assets to be copied over instead.
 
 `RESOURCES`: list of resources, which are handled in a platform specific manner (see explanation of resources [here](https://libcinder.org/docs/guides/resources/index.html).
 
