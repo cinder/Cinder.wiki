@@ -56,7 +56,7 @@ There are a few project configuration settings you can change by either editing 
 
 `CINDER_TARGET_GL`: Sets the target OpenGL version. Usually defaults to `ogl` (desktop modern OpenGL), but other valid options are `es2`, `es3`, and `es31`. These are useful when you are building for something like the Raspberry Pi.
 
-`CINDER_BUILD_TESTS`: Builds the unit tests (You can then runt he tests from the command line with `make test`).
+`CINDER_BUILD_TESTS`: Builds the unit tests (You can then runt he tests from the command line with `make test` / `make check`).
 
 `CINDER_BUILD_SAMPLE`: Specify the name of a single sample to build, after libcinder successfully builds. It will end up in the current build folder. For example, adding the option `-DCINDER_BUILD_SAMPLE=BasicApp` will also build the BasicApp sample and place it at (for me currently) `build/Debug/BasicApp/BasicApp.app`.
 
