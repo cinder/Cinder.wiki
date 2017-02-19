@@ -52,7 +52,7 @@ tar -xvf mpg123-1.22.4.tar.bz2 && \
 ### Building Cinder
 
 ```
-git clone --recursive -b android_linux https://github.com/cinder/Cinder.git
+git clone --recursive -b master https://github.com/cinder/Cinder.git
 cd Cinder && mkdir build && cd build && cmake .. && make -j4 
 ```
 
