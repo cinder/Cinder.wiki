@@ -67,7 +67,7 @@ sudo dnf install \
 ### Building Cinder
 
 ```
-git clone --recursive -b cmake https://github.com/cinder/Cinder.git
+git clone --recursive -b master https://github.com/cinder/Cinder.git
 cd Cinder && mkdir build && cd build && cmake .. && make -j4
 ```
 
